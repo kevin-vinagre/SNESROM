@@ -13,19 +13,22 @@ reset:
     REP #$30
     LDX #$1FFF
     TXS
-
-    JSL init
-
     SEP #$20
-    CLI
-    LDA #$81
-    STA $4200
-;=================
+
 ;================ shut window
 
     LDA #$80
     STA $2100
-;================ write CRAM
+
+;=== call init.asm
+
+    JSL init
+
+    CLI
+    LDA #$81
+    STA $4200
+
+;================ write CGRAM
         
     STZ $2121
 
@@ -54,7 +57,7 @@ reset:
 ;=============== reboot screen
     LDA #$0F
     STA $2100
-    
+
 ;============== game loop
 loop:
     bra loop
