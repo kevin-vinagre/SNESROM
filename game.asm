@@ -1,5 +1,7 @@
 org $008000
 
+!health = $0000
+
 irq:
     RTI
 nmi:
@@ -60,4 +62,18 @@ reset:
 
 ;============== game loop
 loop:
+    LDA #$FF
+    STA !health
+
+    LDX #$0000
+    add_array_loop:
+        LDA array1,X
+        STA !health
+        INX
+        CPX #$0005
+        BNE add_array_loop
+
     bra loop
+
+array1:
+    db $11,$22,$33,$44,$55
